@@ -29,6 +29,8 @@ namespace Yarukizero.Net.MakiMoki.Data.Compat {
 						maxStoredRes: x.Extra.MaxStoredRes,
 						maxStoredTime: x.Extra.MaxStoredTime,
 						resTegaki: x.Extra.ResTegaki),
+					makimokiExtra: MakiMokiBoardDataExtra.From(
+						isEnabledPassiveReload: false),
 					display: x.Display))
 				.ToArray());
 		}
@@ -38,52 +40,6 @@ namespace Yarukizero.Net.MakiMoki.Data.Compat {
 			return new BoardConfig() {
 				Version = CurrentVersion,
 				Boards = Array.Empty<BoardData>(),
-			};
-		}
-		*/
-	}
-
-	public class CoreBoardConfig2020062900 : BoardConfig2020062900, IMigrateCompatObject {
-		public static new int CurrentVersion { get; } = BoardConfig2020062900.CurrentVersion;
-
-		[JsonProperty("max-file-size", Required = Required.Always)]
-		public int MaxFileSize { get; private set; }
-
-		public override ConfigObject Migrate() {
-			return CoreBoardConfig.From(
-				maxFileSize: this.MaxFileSize,
-				boards: this.Boards.Select(x => BoardData.From(
-					name: x.Name,
-					url: x.Url,
-					defaultComment: x.DefaultComment,
-					sortIndex: x.SortIndex,
-					extra: BoardDataExtra.From(
-						name: x.Extra.Name,
-						resImage: x.Extra.ResImage,
-						mailIp: x.Extra.MailIp,
-						mailId: x.Extra.MailId,
-						alwaysIp: x.Extra.AlwaysIp,
-						alwaysId: x.Extra.AlwaysId,
-						maxStoredRes: x.Extra.MaxStoredRes,
-						maxStoredTime: x.Extra.MaxStoredTime,
-						resTegaki: x.Extra.ResTegaki),
-					display: x.Display))
-				.ToArray());
-		}
-
-		/*
-		internal new static CoreBoardConfig CreateDefault() {
-			return new CoreBoardConfig() {
-				Version = CurrentVersion,
-				Boards = Array.Empty<BoardData>(),
-			};
-		}
-
-		internal static CoreBoardConfig CreateAppInstance(CoreBoardConfig config, BoardData[] margeData) {
-			return new CoreBoardConfig() {
-				Version = CurrentVersion,
-				MaxFileSize = config.MaxFileSize,
-				Boards = margeData,
 			};
 		}
 		*/
