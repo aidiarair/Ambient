@@ -24,7 +24,7 @@ namespace Yarukizero.Net.MakiMoki.Wpf.PlatformData {
 	}
 
 	class WpfConfig : Data.ConfigObject {
-		public static int CurrentVersion { get; } = 2020070500;
+		public static int CurrentVersion { get; } = 2020071900;
 
 		[JsonProperty("catalog-enable-movie-marker", Required = Required.Always)]
 		public bool IsEnabledMovieMarker { get; private set; }
@@ -79,6 +79,16 @@ namespace Yarukizero.Net.MakiMoki.Wpf.PlatformData {
 		[JsonProperty("post-view-enable-opacity-value", Required = Required.Always)]
 		public int OpacityPostView { get; private set; }
 
+		// 2020071900
+		[JsonProperty("thread-enable-quot-link", Required = Required.Always)]
+		public bool IsEnabledQuotLink { get; private set; }
+
+		[JsonProperty("platform-window-topmost", Required = Required.Always)]
+		public bool IsEnabledWindowTopmost { get; private set; }
+
+		[JsonProperty("platform-ng-reason-input", Required = Required.Always)]
+		public bool IsEnabledNgReasonInput { get; private set; }
+
 		public static WpfConfig CreateDefault() {
 			// ここは使われない
 			return new WpfConfig() {
@@ -88,13 +98,13 @@ namespace Yarukizero.Net.MakiMoki.Wpf.PlatformData {
 
 		public static WpfConfig Create(
 			bool isEnabledMovieMarker, bool isEnabledOldMarker,
-			CatalogNgImage catalogNgImage, ThreadDelResVisibility threadDelResVisibility,
+			CatalogNgImage catalogNgImage, ThreadDelResVisibility threadDelResVisibility, bool isEnabledQuotLink,
 			bool isVisibleCatalogIsolateThread, CatalogSearchResult catalogSearchResult,
 			int clipbordJpegQuality, bool clipbordIsEnabledUrl,
 			int minWidthPostView, int maxWidthPostView, bool isEnabledOpacityPostView, int opacityPostView,
 			string[] mediaExportPath, int cacheExpireDay,
 			ExportNgRes exportNgRes, ExportNgImage exportNgImage,
-			string browserPath) {
+			bool windowTopmost, bool ngResonInput, string browserPath) {
 
 			System.Diagnostics.Debug.Assert(catalogNgImage <= CatalogNgImage.MaxValue);
 			System.Diagnostics.Debug.Assert(threadDelResVisibility <= ThreadDelResVisibility.MaxValue);
@@ -110,6 +120,7 @@ namespace Yarukizero.Net.MakiMoki.Wpf.PlatformData {
 				IsVisibleCatalogIsolateThread = isVisibleCatalogIsolateThread,
 				CatalogSearchResult = catalogSearchResult,
 				ThreadDelResVisibility = threadDelResVisibility,
+				IsEnabledQuotLink = isEnabledQuotLink,
 				ClipbordJpegQuality = clipbordJpegQuality,
 				ClipbordIsEnabledUrl = clipbordIsEnabledUrl,
 				MinWidthPostView = minWidthPostView,
@@ -120,6 +131,8 @@ namespace Yarukizero.Net.MakiMoki.Wpf.PlatformData {
 				CacheExpireDay = cacheExpireDay,
 				ExportNgRes = exportNgRes,
 				ExportNgImage = exportNgImage,
+				IsEnabledWindowTopmost = windowTopmost,
+				IsEnabledNgReasonInput = ngResonInput,
 				BrowserPath = browserPath,
 			};
 		}
