@@ -1,3 +1,3 @@
-# ふたマキ
+# uniney
 
 https://dev.yarukizero.net/
