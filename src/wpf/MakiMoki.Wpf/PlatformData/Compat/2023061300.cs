@@ -133,9 +133,10 @@ namespace Yarukizero.Net.MakiMoki.Wpf.PlatformData.Compat {
 				ngReasonInput: this.IsEnabledNgReasonInput,
 				browserPath: this.BrowserPath,
 				bouyomiChanEndPoint: conf.BouyomiChanEndPoint,
-				isMaskPassword: conf.IsMaskPassword
-			);;
-			throw new NotImplementedException();
+				isMaskPassword: conf.IsMaskPassword,
+				isVisibleNgCatalog: conf.IsVisibleCatalogViaNg,
+				isVisibleNgThread: conf.IsVisibleThreadViaNg
+			);
 		}
 	}
 }
