@@ -1,3 +1,3 @@
-# EternalBond
+# Ambient
 
 https://dev.yarukizero.net/
